@@ -275,6 +275,12 @@ config BR2_xtensa
 	  http://en.wikipedia.org/wiki/Xtensa
 	  http://www.tensilica.com/
 
+config BR2_wasp
+	bool "Wasp"
+	select BR2_USE_MMU
+	help
+	  Wasp is a virtual machine based on wasm32.
+
 endchoice
 
 # For some architectures or specific cores, our internal toolchain
@@ -466,6 +472,10 @@ endif
 
 if BR2_xtensa
 source "arch/Config.in.xtensa"
+endif
+
+if BR2_wasp
+source "arch/Config.in.wasp"
 endif
 
 # Set up target binary format
