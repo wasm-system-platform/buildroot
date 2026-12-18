@@ -25,5 +25,7 @@ HOST_EXPAT_CONF_OPTS = \
 	--without-examples \
 	--without-tests
 
+EXPAT_AUTORECONF = YES
+
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))

@@ -67,5 +67,8 @@ define FREETYPE_FIX_CONFIG_FILE
 endef
 FREETYPE_POST_INSTALL_STAGING_HOOKS += FREETYPE_FIX_CONFIG_FILE
 
+FREETYPE_AUTORECONF = YES
+FREETYPE_AUTORECONF_OPTS = -I . builds/unix
+
 $(eval $(autotools-package))
 $(eval $(host-autotools-package))

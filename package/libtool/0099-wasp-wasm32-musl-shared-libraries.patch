@@ -1,0 +1,25 @@
+Subject: [PATCH] libtool: link wasm32 Linux musl C libraries with the WASP driver
+
+Keep Linux library naming, but select a WebAssembly link command before
+Libtool evaluates ld_shlibs. Let the driver handle runtime libraries.
+The driver must omit executable startup files for shared links.
+
+Upstream: Not submitted (WASP-specific ABI)
+
+--- a/m4/libtool.m4
++++ b/m4/libtool.m4
+@@ -6220,4 +6220,14 @@
+   fi
+ ])
++# WASP uses Linux library names but links WebAssembly with the C driver.
++case $host:$ac_ext in
++  wasm32-*-linux-musl:c)
++    _LT_TAGVAR(ld_shlibs, $1)=yes
++    _LT_TAGVAR(archive_cmds, $1)='$CC -shared -fPIC -Wl,--no-entry $libobjs $deplibs $compiler_flags -o $lib'
++    _LT_TAGVAR(archive_expsym_cmds, $1)=
++    _LT_TAGVAR(archive_cmds_need_lc, $1)=no
++    _LT_TAGVAR(no_undefined_flag, $1)=
++    ;;
++esac
+ AC_MSG_RESULT([$_LT_TAGVAR(ld_shlibs, $1)])
+ test no = "$_LT_TAGVAR(ld_shlibs, $1)" && can_build_shared=no
