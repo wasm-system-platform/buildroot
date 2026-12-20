@@ -97,6 +97,13 @@ define AUTORECONF_HOOK
 	$(Q)cd $($(PKG)_SRCDIR) && $($(PKG)_AUTORECONF_ENV) $(AUTORECONF) $($(PKG)_AUTORECONF_OPTS)
 endef
 
+# Autoconf site configuration for target packages
+TARGET_CONFIG_SITE = /dev/null
+
+ifneq ($(filter wasm32-%,$(GNU_TARGET_NAME)),)
+TARGET_CONFIG_SITE = $(TOPDIR)/support/wasp/config.site
+endif
+
 ################################################################################
 # inner-autotools-package -- defines how the configuration, compilation and
 # installation of an autotools package should be done, implements a
@@ -169,7 +176,7 @@ define $(2)_CONFIGURE_CMDS
 	$$(TARGET_CONFIGURE_OPTS) \
 	$$(TARGET_CONFIGURE_ARGS) \
 	$$($$(PKG)_CONF_ENV) \
-	CONFIG_SITE=/dev/null \
+	CONFIG_SITE="$$(TARGET_CONFIG_SITE)" \
 	./configure \
 		--target=$$(GNU_TARGET_NAME) \
 		--host=$$(GNU_TARGET_NAME) \

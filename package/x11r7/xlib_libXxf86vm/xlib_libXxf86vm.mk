@@ -14,5 +14,6 @@ XLIB_LIBXXF86VM_CPE_ID_PRODUCT = libxxf86vm
 XLIB_LIBXXF86VM_INSTALL_STAGING = YES
 XLIB_LIBXXF86VM_DEPENDENCIES = xlib_libX11 xlib_libXext xorgproto
 XLIB_LIBXXF86VM_CONF_OPTS = --disable-malloc0returnsnull
+XLIB_LIBXXF86VM_AUTORECONF = YES
 
 $(eval $(autotools-package))

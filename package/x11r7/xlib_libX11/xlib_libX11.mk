@@ -12,6 +12,8 @@ XLIB_LIBX11_LICENSE_FILES = COPYING
 XLIB_LIBX11_CPE_ID_VENDOR = x.org
 XLIB_LIBX11_CPE_ID_PRODUCT = libx11
 XLIB_LIBX11_INSTALL_STAGING = YES
+XLIB_LIBX11_AUTORECONF = YES
+
 XLIB_LIBX11_DEPENDENCIES = \
 	libxcb \
 	xutil_util-macros \
@@ -33,6 +35,9 @@ XLIB_LIBX11_CONF_OPTS = \
 	--disable-malloc0returnsnull \
 	--disable-specs \
 	--without-perl
+
+XLIB_LIBX11_CONF_ENV += \
+    ac_cv_lib_c_getpwuid_r=yes
 
 HOST_XLIB_LIBX11_CONF_OPTS = \
 	--disable-specs \

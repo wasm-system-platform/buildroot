@@ -32,5 +32,8 @@ ifeq ($(BR2_DEBUG_3),y)
 FONTCONFIG_CFLAGS += -g2
 endif
 
+FONTCONFIG_MESON_EXTRA_PROPERTIES += \
+    has_function_mkstemp=true
+
 $(eval $(meson-package))
 $(eval $(host-meson-package))

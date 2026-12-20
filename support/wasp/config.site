@@ -1,0 +1,44 @@
+# WASP Autoconf site configuration
+# Target: wasm32-wasp-linux (musl)
+
+# Mathematics
+: "${ac_cv_func_cbrt=yes}"
+: "${ac_cv_lib_m_hypot=yes}"
+
+# String functions
+: "${ac_cv_func_strcasecmp=yes}"
+: "${ac_cv_func_strncasecmp=yes}"
+: "${ac_cv_func_strcasestr=yes}"
+: "${ac_cv_func_strlcat=yes}"
+: "${ac_cv_func_strlcpy=yes}"
+: "${ac_cv_func_strndup=yes}"
+
+# Memory allocation
+: "${ac_cv_func_reallocarray=yes}"
+
+# User database
+: "${ac_cv_func_getpwuid_r=yes}"
+: "${ac_cv_func_getpwnam_r=yes}"
+: "${ac_cv_lib_c_getpwuid_r=yes}"
+
+# Temporary files
+: "${ac_cv_func_mkstemp=yes}"
+: "${ac_cv_func_mkostemp=yes}"
+: "${ac_cv_func_mkdtemp=yes}"
+
+# Command-line parsing
+: "${ac_cv_func_getopt=yes}"
+: "${ac_cv_func_getopt_long=yes}"
+
+# Random numbers
+: "${ac_cv_func_rand=yes}"
+: "${ac_cv_func_random=yes}"
+: "${ac_cv_func_lrand48=yes}"
+
+# Memory management
+: "${ac_cv_func_mmap=yes}"
+: "${ac_cv_func_munmap=yes}"
+: "${ac_cv_func_mprotect=yes}"
+
+# Signal handling
+: "${ac_cv_func_sigaction=yes}"

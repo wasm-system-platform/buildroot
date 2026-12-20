@@ -11,6 +11,8 @@ XLIB_LIBXAU_LICENSE = MIT
 XLIB_LIBXAU_LICENSE_FILES = COPYING
 XLIB_LIBXAU_INSTALL_STAGING = YES
 XLIB_LIBXAU_DEPENDENCIES = host-pkgconf xutil_util-macros xorgproto
+XLIB_LIBXAU_AUTORECONF = YES
+
 HOST_XLIB_LIBXAU_DEPENDENCIES = \
 	host-pkgconf host-xutil_util-macros host-xorgproto
 

@@ -13,6 +13,8 @@ XLIB_LIBXDMCP_CPE_ID_VENDOR = x.org
 XLIB_LIBXDMCP_CPE_ID_PRODUCT = libxdmcp
 XLIB_LIBXDMCP_INSTALL_STAGING = YES
 XLIB_LIBXDMCP_DEPENDENCIES = xutil_util-macros xorgproto host-pkgconf
+XLIB_LIBXDMCP_AUTORECONF = YES
+
 HOST_XLIB_LIBXDMCP_DEPENDENCIES = host-xutil_util-macros host-xorgproto host-pkgconf
 
 $(eval $(autotools-package))
